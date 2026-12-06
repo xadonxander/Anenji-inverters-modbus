@@ -11,9 +11,9 @@ static const char *const TAG = "anenji";
 namespace {
 struct Writable { uint16_t reg, min, max, scale; };
 constexpr Writable WRITABLE[] = {{41007,0,80,10},{41008,0,80,10},{41009,0,60,10},{41013,2,15,10},{41115,0,100,1},{41116,0,100,1},{41117,0,100,1},{41118,0,100,1},{41119,10,100,1},{41101,18,60,10},{41102,18,60,10},{41103,18,70,10},{41104,5,900,1},{41105,18,60,10},{41106,18,60,10},{41107,18,60,10},{41108,18,60,10},{41109,18,60,10},{41110,18,60,10},{41111,0,120,1},{41112,0,60,10},{41079,0,1000,1},{41080,18,60,10},{41081,0,100,1}};
-struct Choice { uint16_t reg; uint8_t count; const char *labels[4]; uint16_t values[4]; };
-constexpr Choice CHOICES[] = {{41000,4,{"PV","Grid","Battery","Hybrid"},{0,1,2,3}},{41006,4,{"Solar priority","Grid priority","Solar and grid","Solar only"},{0,1,2,3}},{41003,3,{"UPS","APL","Generator"},{0,1,2}},{41001,4,{"100 V","105 V","110 V","120 V"},{1000,1050,1100,1200}},{41002,2,{"50 Hz","60 Hz"},{5000,6000}},{41113,3,{"Disabled","RS485","CAN"},{0,1,2}}};
-constexpr uint16_t SWITCH_REGS[]={41011,41120,41127};
+struct Choice { uint16_t reg; uint8_t count; const char *labels[15]; uint16_t values[15]; };
+constexpr Choice CHOICES[] = {{41000,4,{"PV","Grid","Battery","Hybrid"},{0,1,2,3}},{41006,4,{"Solar priority","Grid priority","Solar and grid","Solar only"},{0,1,2,3}},{41003,3,{"UPS","APL","Generator"},{0,1,2}},{41001,4,{"100 V","105 V","110 V","120 V"},{1000,1050,1100,1200}},{41002,2,{"50 Hz","60 Hz"},{5000,6000}},{41113,3,{"Disabled","RS485","CAN"},{0,1,2}},{41004,8,{"Single","Parallel","2P0","2P1","2P2","3P1","3P2","3P3"},{0,1,2,3,4,5,6,7}},{41100,15,{"User defined","SLD","FLD","GEL","L14","L15","L16","L7","L8","L9","N7","N8","N13","N14","L10"},{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14}},{41012,6,{"Backup load","Fixed feed-in","Anti-backflow CT","Wireless meter","Wired meter","Smart outlet"},{0,1,2,3,4,5}},{41027,13,{"None","VDE4105","IEEE1547","CEI021","VDE0126","EN50549","EN50549 SE","EN50549 DK1","EN50549 DK2","SI4777","TOR Z1","EN50549 Poland","EN50549 Czech"},{0,1,2,3,4,5,6,7,8,9,10,11,12}},{41032,3,{"0 degrees","120 degrees","180 degrees"},{0,1,2}}};
+constexpr uint16_t SWITCH_REGS[]={41011,41120,41127,41014,41022,41025,41031};
 }
 void SettingNumber::control(float value) { if (manager_) manager_->request_number(slot_,index_,value); }
 void SettingSelect::control(const std::string &v) { if(manager_) manager_->request_select(slot_,index_,v); }
