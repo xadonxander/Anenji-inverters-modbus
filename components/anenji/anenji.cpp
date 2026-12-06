@@ -27,6 +27,12 @@ void AnenjiManager::request_time(uint8_t s,uint8_t i,uint8_t h,uint8_t m) {
     queue_setting_(s,SCHEDULE_REGS[i],(uint16_t(h)<<8)|m);
 }
 void SettingSwitch::write_state(bool v) { if(manager_) manager_->request_switch(slot_,index_,v); }
+void InverterRestart::press_action() {
+  if(manager_) manager_->request_restart(slot_);
+}
+void AnenjiManager::request_restart(uint8_t slot) {
+  queue_setting_(slot,40001,1);
+}
 void AnenjiManager::queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
   if(slot>=max_inverters_ || discovering_ || eco_slot_!=255 || std::none_of(devices_.begin(),devices_.end(),[slot](const Inverter &d){return d.slot==slot;})) { ESP_LOGW(TAG,"Setting write rejected: busy or unavailable"); return; }
   write_reg_=reg; write_value_=raw; eco_slot_=slot; eco_stage_=0;
@@ -218,7 +224,12 @@ void AnenjiManager::process_frame_() {
     for (size_t i=0;i+8<=rx_.size();i++) {
       const auto *p=rx_.data()+i;
       if (p[0]==active_address_ && p[1]==6 && p[2]==uint8_t(write_reg_>>8) && p[3]==uint8_t(write_reg_) && p[4]==uint8_t(write_value_>>8) && p[5]==uint8_t(write_value_) && crc16_(p,6)==(uint16_t(p[6])|(uint16_t(p[7])<<8))) {
-        ESP_LOGI(TAG,"FC06 acknowledged register=%u",write_reg_); eco_stage_=2; complete_request_(true); return;
+        ESP_LOGI(TAG,"FC06 acknowledged register=%u",write_reg_);
+        if(write_reg_==40001) {
+          ESP_LOGI(TAG,"Inverter restart command acknowledged; reboot not yet verified");
+          eco_slot_=255; eco_stage_=0; complete_request_(true); return;
+        }
+        eco_stage_=2; complete_request_(true); return;
       }
     }
     return;
