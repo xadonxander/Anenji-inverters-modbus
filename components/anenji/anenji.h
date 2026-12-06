@@ -86,12 +86,12 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   EcoSwitch *eco_[6]{};
   uint8_t eco_slot_{255}, eco_stage_{0};
   uint16_t write_reg_{41005}, write_value_{0};
-  SettingNumber *numbers_[6][25]{};
+  SettingNumber *numbers_[6][28]{};
   SettingSelect *schedules_[6][8]{};
   bool schedule_valid_[6][8]{};
   SettingSelect *selects_[6][11]{};
-  SettingSwitch *switches_[6][7]{};
-  bool select_valid_[6][11]{}, switch_valid_[6][7]{};
+  SettingSwitch *switches_[6][8]{};
+  bool select_valid_[6][11]{}, switch_valid_[6][8]{};
   void queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw);
   void publish_setting_(uint8_t slot, uint16_t reg, uint16_t raw);
   void send_eco_write_();
