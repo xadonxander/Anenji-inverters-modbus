@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include "esphome/components/datetime/time_entity.h"
 #include "esphome/components/select/select.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/switch/switch.h"
@@ -42,6 +43,14 @@ class SettingSelect : public select::Select {
   void control(const std::string &value) override;
   AnenjiManager *manager_{nullptr}; uint8_t slot_{0},index_{0};
 };
+class SettingTime : public datetime::TimeEntity {
+ public:
+  void configure(AnenjiManager *m,uint8_t s,uint8_t i) { manager_=m; slot_=s; index_=i; }
+  void publish_time(uint8_t h,uint8_t m) { hour_=h; minute_=m; second_=0; publish_state(); }
+ protected:
+  void control(const datetime::TimeCall &call) override;
+  AnenjiManager *manager_{nullptr}; uint8_t slot_{0},index_{0};
+};
 class SettingSwitch : public switch_::Switch {
  public:
   void configure(AnenjiManager *m,uint8_t s,uint8_t i) { manager_=m; slot_=s; index_=i; }
@@ -68,7 +77,8 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   void set_setting_switch(uint8_t s,uint8_t i,SettingSwitch *v) { switches_[s][i]=v; }
   void request_select(uint8_t s,uint8_t i,const std::string &v);
   void request_switch(uint8_t s,uint8_t i,bool v);
-  void set_schedule(uint8_t s,uint8_t i,SettingSelect *v) { schedules_[s][i]=v; }
+  void request_time(uint8_t s,uint8_t i,uint8_t h,uint8_t m);
+  void set_schedule(uint8_t s,uint8_t i,SettingTime *v) { schedules_[s][i]=v; }
   void setup() override;
   void loop() override;
   void update() override;
@@ -87,7 +97,7 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   uint8_t eco_slot_{255}, eco_stage_{0};
   uint16_t write_reg_{41005}, write_value_{0};
   SettingNumber *numbers_[6][28]{};
-  SettingSelect *schedules_[6][8]{};
+  SettingTime *schedules_[6][8]{};
   bool schedule_valid_[6][8]{};
   SettingSelect *selects_[6][11]{};
   SettingSwitch *switches_[6][8]{};
