@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include "esphome/components/select/select.h"
 #include "esphome/components/number/number.h"
 #include "esphome/components/switch/switch.h"
 #include "esphome/components/sensor/sensor.h"
@@ -34,6 +35,20 @@ class SettingNumber : public number::Number {
   AnenjiManager *manager_{nullptr};
   uint8_t slot_{0}, index_{0};
 };
+class SettingSelect : public select::Select {
+ public:
+  void configure(AnenjiManager *m,uint8_t s,uint8_t i) { manager_=m; slot_=s; index_=i; }
+ protected:
+  void control(const std::string &value) override;
+  AnenjiManager *manager_{nullptr}; uint8_t slot_{0},index_{0};
+};
+class SettingSwitch : public switch_::Switch {
+ public:
+  void configure(AnenjiManager *m,uint8_t s,uint8_t i) { manager_=m; slot_=s; index_=i; }
+ protected:
+  void write_state(bool value) override;
+  AnenjiManager *manager_{nullptr}; uint8_t slot_{0},index_{0};
+};
 class AnenjiManager : public PollingComponent, public uart::UARTDevice {
  public:
   void set_direction_output(output::BinaryOutput *out) { direction_ = out; }
@@ -49,6 +64,10 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   void request_eco(uint8_t slot, bool state);
   void request_number(uint8_t slot, uint8_t index, float value);
   void set_setting_number(uint8_t slot, uint8_t index, SettingNumber *n) { numbers_[slot][index]=n; }
+  void set_setting_select(uint8_t s,uint8_t i,SettingSelect *v) { selects_[s][i]=v; }
+  void set_setting_switch(uint8_t s,uint8_t i,SettingSwitch *v) { switches_[s][i]=v; }
+  void request_select(uint8_t s,uint8_t i,const std::string &v);
+  void request_switch(uint8_t s,uint8_t i,bool v);
   void setup() override;
   void loop() override;
   void update() override;
@@ -66,7 +85,11 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   EcoSwitch *eco_[6]{};
   uint8_t eco_slot_{255}, eco_stage_{0};
   uint16_t write_reg_{41005}, write_value_{0};
-  SettingNumber *numbers_[6][9]{};
+  SettingNumber *numbers_[6][24]{};
+  SettingSelect *selects_[6][6]{};
+  SettingSwitch *switches_[6][3]{};
+  bool select_valid_[6][6]{}, switch_valid_[6][3]{};
+  void queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw);
   void publish_setting_(uint8_t slot, uint16_t reg, uint16_t raw);
   void send_eco_write_();
   struct Binding { char serial[51]; };
