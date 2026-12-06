@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include "esphome/components/button/button.h"
 #include "esphome/components/datetime/time_entity.h"
 #include "esphome/components/select/select.h"
 #include "esphome/components/number/number.h"
@@ -19,6 +20,14 @@ namespace esphome {
 namespace anenji {
 
 class AnenjiManager;
+class InverterRestart : public button::Button {
+ public:
+  void configure(AnenjiManager *m,uint8_t s) { manager_=m; slot_=s; }
+ protected:
+  void press_action() override;
+  AnenjiManager *manager_{nullptr};
+  uint8_t slot_{0};
+};
 class EcoSwitch : public switch_::Switch {
  public:
   void configure(AnenjiManager *manager, uint8_t slot) { manager_=manager; slot_=slot; }
@@ -70,6 +79,7 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   void set_address_sensor(uint8_t slot, sensor::Sensor *s) { address_sensors_[slot] = s; }
   void set_system_sensor(uint8_t index, sensor::Sensor *s) { system_[index] = s; }
   void set_eco(uint8_t slot, EcoSwitch *s) { eco_[slot]=s; }
+  void request_restart(uint8_t slot);
   void request_eco(uint8_t slot, bool state);
   void request_number(uint8_t slot, uint8_t index, float value);
   void set_setting_number(uint8_t slot, uint8_t index, SettingNumber *n) { numbers_[slot][index]=n; }
