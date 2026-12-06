@@ -1,10 +1,10 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.components import uart, output, sensor, text_sensor, switch, number, select
+from esphome.components import uart, output, sensor, text_sensor, switch, number, select, datetime
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ["uart"]
-AUTO_LOAD = ["sensor", "text_sensor", "switch", "number", "select"]
+AUTO_LOAD = ["sensor", "text_sensor", "switch", "number", "select", "datetime"]
 CONF_DIRECTION_OUTPUT = "direction_output"
 CONF_SCAN_START = "scan_start"
 CONF_SCAN_END = "scan_end"
@@ -18,6 +18,7 @@ EcoSwitch = anenji_ns.class_("EcoSwitch", switch.Switch)
 
 SettingNumber = anenji_ns.class_("SettingNumber", number.Number)
 
+SettingTime = anenji_ns.class_("SettingTime", datetime.TimeEntity)
 SettingSelect = anenji_ns.class_("SettingSelect", select.Select)
 SettingSwitch = anenji_ns.class_("SettingSwitch", switch.Switch)
 
@@ -67,8 +68,8 @@ async def to_code(config):
             cg.add(entity.configure(var, slot, index))
             cg.add(var.set_setting_switch(slot, index, entity))
         for index, (reg, name) in enumerate([[41121,"Grid Charge Start 1"],[41122,"Grid Charge End 1"],[41123,"Grid Charge Start 2"],[41124,"Grid Charge End 2"],[41128,"Discharge Start 1"],[41129,"Discharge End 1"],[41130,"Discharge Start 2"],[41131,"Discharge End 2"]]):
-            entity = await select.new_select(select.select_schema(SettingSelect)({"name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_schedule_{reg}"}), options=[f"{hour:02d}:{minute:02d}" for hour in range(24) for minute in range(60)])
-            cg.add(entity.configure(var, slot, index + 11))
+            entity = await datetime.new_datetime(datetime.time_schema(SettingTime)({"name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_schedule_{reg}"}))
+            cg.add(entity.configure(var, slot, index))
             cg.add(var.set_schedule(slot, index, entity))
         for index, reg in enumerate([40000, 40001, 41000, 41001, 41002, 41003, 41004, 41005, 41006, 41007, 41008, 41009, 41011, 41012, 41013, 41014, 41018, 41022, 41023, 41025, 41027, 41031, 41032, 41065, 41078, 41079, 41080, 41081, 41091, 41100, 41101, 41102, 41104, 41105, 41106, 41107, 41108, 41109, 41112, 41113, 41114, 41115, 41116, 41117, 41118, 41119, 41120, 41121, 41122, 41123, 41124, 41127, 41128, 41129, 41130, 41131, 41135, 41138, 41103, 41110, 41111]):
             unit = "V" if reg in [41001,41080,41101,41102,41103,41105,41106,41107,41108,41109,41110,41112] else "A" if reg in [41007,41008,41009,41013,41138] else "Hz" if reg == 41002 else None
