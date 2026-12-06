@@ -68,6 +68,7 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   void set_setting_switch(uint8_t s,uint8_t i,SettingSwitch *v) { switches_[s][i]=v; }
   void request_select(uint8_t s,uint8_t i,const std::string &v);
   void request_switch(uint8_t s,uint8_t i,bool v);
+  void set_schedule(uint8_t s,uint8_t i,SettingSelect *v) { schedules_[s][i]=v; }
   void setup() override;
   void loop() override;
   void update() override;
@@ -85,7 +86,9 @@ class AnenjiManager : public PollingComponent, public uart::UARTDevice {
   EcoSwitch *eco_[6]{};
   uint8_t eco_slot_{255}, eco_stage_{0};
   uint16_t write_reg_{41005}, write_value_{0};
-  SettingNumber *numbers_[6][24]{};
+  SettingNumber *numbers_[6][25]{};
+  SettingSelect *schedules_[6][8]{};
+  bool schedule_valid_[6][8]{};
   SettingSelect *selects_[6][11]{};
   SettingSwitch *switches_[6][7]{};
   bool select_valid_[6][11]{}, switch_valid_[6][7]{};
