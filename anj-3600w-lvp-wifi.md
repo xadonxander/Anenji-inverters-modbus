@@ -56,7 +56,10 @@ Addresses below are **raw decimal addresses transmitted on the wire**, not 4xxxx
 | 41107 | 0xA093 | `Line Back 2 Inverter Volt (v)` | 576 (`0x0240`) | **57.6 V**, raw ÷10, confirmed against SmartValue; likely line-to-inverter battery recovery transfer threshold, exact behavior unverified | Read confirmed; write unverified; battery/transfer safety-sensitive |
 | 41108 | 0xA094 | `Battery Low Voltage (v)` | 492 (`0x01EC`) | **49.2 V**, raw ÷10, confirmed against SmartValue; low-battery threshold, exact alarm/transfer/shutdown behavior unverified | Read confirmed; write unverified; battery protection safety-sensitive |
 | 41109 | 0xA095 | `Battery Delay Off Voltage (v)` | 452 (`0x01C4`) | **45.2 V**, raw ÷10, confirmed against SmartValue; likely delayed low-voltage shutdown threshold, delay behavior unverified | Read confirmed; write unverified; battery protection safety-sensitive |
-| 41112 | 0xA098 | `Battery End Of Discharge Volts (V)` | 512 (`0x0200`) | **51.2 V**, raw ÷10, confirmed against SmartValue; discharge termination threshold semantics relative to other low-voltage settings unverified | Read confirmed; write unverified; battery protection safety-sensitive |
+| 41103 | 0xA08F | Battery Overvoltage Alarm | 600 | 60.0 V | PDF RW; captured raw value |
+| 41110 | 0xA096 | Battery End of Discharge Voltage | 448 | 44.8 V | PDF RW; captured raw value |
+| 41111 | 0xA097 | Battery Delayed Shutdown Time | 30 | 30 s | PDF RW; captured raw value |
+| 41112 | 0xA098 | `Battery EOD Clear Voltage` | 512 (`0x0200`) | **51.2 V**, raw ÷10; clears EOD alarm per manufacturer PDF V2.6.3 | Read confirmed; PDF RW |
 | 41113 | 0xA099 | `BMS-Setup` | 1 (`0x0001`) | **Enable 485-BMS**, confirmed against SmartValue; enum 0=Disable BMS (inferred), 1=Enable 485-BMS (confirmed), 2=Enable CAN-BMS (inferred) | Read confirmed; write unverified; BMS interface selection; protocol compatibility unverified |
 | 41114 | 0xA09A | `BMS protocol setup` (SmartValue Default tab, 5/9) | 15 (`0x000F`) | **Mezic-v3.5** confirmed; menu options Voltronic, Pylon-v1.2, Aoguan, Oulite, Gotion, Sunwoda, CF, Dyness, Pace, Foxess, Ace, Growatt, Mezic-v3.5, Tentek, RuiJu, Pylon-CAN; **do not infer other enum codes from menu order** (Mezic is 13th option but code 15) | Read confirmed; write unverified; BMS protocol compatibility unverified |
 | 41115 | 0xA09B | `Battery State Of Charge Alarm (%)` | 15 (`0x000F`) | **15%**, raw units are percent (1:1), confirmed against SmartValue; alarm behavior and applicability by battery type unverified | Read confirmed; write unverified; battery protection setting |
@@ -790,3 +793,7 @@ Passive Modbus RTU capture, slave 0xFF, function 0x03. Addresses are raw wire ad
 - Hardware/manual lead: [ANENJI SPI4836M80-300P manual](https://device.report/m/f7e4669f1e6bb81efc547895b8013c2f3d8de2ea167f6d0cc6650457605c2a41).
 - Register evidence: user-supplied ESPHome UART captures from November 22, 2026.
 - No complete, verified public register map has yet been identified for this exact OEM protocol.
+
+## Manufacturer PDF V2.6.3 correction
+
+The PDF supersedes historical hypotheses for A08F, A096, A097 and A098: battery overvoltage alarm, EOD voltage, delayed shutdown time and EOD clear voltage respectively. Historical raw captures are retained. Diagnostic voltage/current values use raw / 10; output frequency uses raw / 100. These are display conversions, not changes to inverter setpoints.
