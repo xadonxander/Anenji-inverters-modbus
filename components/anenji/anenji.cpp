@@ -10,9 +10,10 @@ namespace anenji {
 static const char *const TAG = "anenji";
 namespace {
 struct Writable { uint16_t reg, min, max, scale; };
-constexpr Writable WRITABLE[] = {{41007,0,80,10},{41008,0,80,10},{41009,0,60,10},{41013,2,15,10},{41115,0,100,1},{41116,0,100,1},{41117,0,100,1},{41118,0,100,1},{41119,10,100,1},{41101,18,60,10},{41102,18,60,10},{41103,18,70,10},{41104,5,900,1},{41105,18,60,10},{41106,18,60,10},{41107,18,60,10},{41108,18,60,10},{41109,18,60,10},{41110,18,60,10},{41111,0,120,1},{41112,0,60,10},{41079,0,1000,1},{41080,18,60,10},{41081,0,100,1}};
+constexpr Writable WRITABLE[] = {{41007,0,80,10},{41008,0,80,10},{41009,0,60,10},{41013,2,15,10},{41115,0,100,1},{41116,0,100,1},{41117,0,100,1},{41118,0,100,1},{41119,10,100,1},{41101,18,60,10},{41102,18,60,10},{41103,18,70,10},{41104,5,900,1},{41105,18,60,10},{41106,18,60,10},{41107,18,60,10},{41108,18,60,10},{41109,18,60,10},{41110,18,60,10},{41111,0,120,1},{41112,0,60,10},{41079,0,1000,1},{41080,18,60,10},{41081,0,100,1},{41023,0,3600,1}};
 struct Choice { uint16_t reg; uint8_t count; const char *labels[15]; uint16_t values[15]; };
 constexpr Choice CHOICES[] = {{41000,4,{"PV","Grid","Battery","Hybrid"},{0,1,2,3}},{41006,4,{"Solar priority","Grid priority","Solar and grid","Solar only"},{0,1,2,3}},{41003,3,{"UPS","APL","Generator"},{0,1,2}},{41001,4,{"100 V","105 V","110 V","120 V"},{1000,1050,1100,1200}},{41002,2,{"50 Hz","60 Hz"},{5000,6000}},{41113,3,{"Disabled","RS485","CAN"},{0,1,2}},{41004,8,{"Single","Parallel","2P0","2P1","2P2","3P1","3P2","3P3"},{0,1,2,3,4,5,6,7}},{41100,15,{"User defined","SLD","FLD","GEL","L14","L15","L16","L7","L8","L9","N7","N8","N13","N14","L10"},{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14}},{41012,6,{"Backup load","Fixed feed-in","Anti-backflow CT","Wireless meter","Wired meter","Smart outlet"},{0,1,2,3,4,5}},{41027,13,{"None","VDE4105","IEEE1547","CEI021","VDE0126","EN50549","EN50549 SE","EN50549 DK1","EN50549 DK2","SI4777","TOR Z1","EN50549 Poland","EN50549 Czech"},{0,1,2,3,4,5,6,7,8,9,10,11,12}},{41032,3,{"0 degrees","120 degrees","180 degrees"},{0,1,2}}};
+constexpr uint16_t SCHEDULE_REGS[]={41121,41122,41123,41124,41128,41129,41130,41131};
 constexpr uint16_t SWITCH_REGS[]={41011,41120,41127,41014,41022,41025,41031};
 }
 void SettingNumber::control(float value) { if (manager_) manager_->request_number(slot_,index_,value); }
@@ -24,6 +25,14 @@ void AnenjiManager::queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
   ESP_LOGI(TAG,"Queued setting slot=%u reg=%u raw=%u",slot,reg,raw);
 }
 void AnenjiManager::request_select(uint8_t s,uint8_t i,const std::string &v) {
+  if(s>=6) return;
+  if(i>=11 && i<19) {
+    if(!schedule_valid_[s][i-11] || v.size()!=5 || v[2]!=':') return;
+    for(auto j:{0,1,3,4}) if(v[j]<'0'||v[j]>'9') return;
+    unsigned hour=(v[0]-'0')*10+v[1]-'0', minute=(v[3]-'0')*10+v[4]-'0';
+    if(hour<24 && minute<60) queue_setting_(s,SCHEDULE_REGS[i-11],(hour<<8)|minute);
+    return;
+  }
   if(s>=6 || i>=sizeof(CHOICES)/sizeof(CHOICES[0]) || !select_valid_[s][i]) return;
   const auto &d=CHOICES[i];
   for(uint8_t j=0;j<d.count;j++) if(v==d.labels[j]) { queue_setting_(s,d.reg,d.values[j]); return; }
@@ -34,6 +43,14 @@ void AnenjiManager::request_switch(uint8_t s,uint8_t i,bool v) {
 }
 void AnenjiManager::publish_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
   if (slot>=6) return;
+  for(size_t i=0;i<8;i++) if(SCHEDULE_REGS[i]==reg && schedules_[slot][i]) {
+    unsigned hour=raw>>8, minute=raw&255;
+    schedule_valid_[slot][i]=hour<24 && minute<60;
+    if(schedule_valid_[slot][i]) {
+      char time[6]; snprintf(time,sizeof(time),"%02u:%02u",hour,minute);
+      schedules_[slot][i]->publish_state(time);
+    }
+  }
   for(size_t i=0;i<sizeof(CHOICES)/sizeof(CHOICES[0]);i++) if(CHOICES[i].reg==reg && selects_[slot][i]) {
     select_valid_[slot][i]=false;
     for(uint8_t j=0;j<CHOICES[i].count;j++) if(raw==CHOICES[i].values[j]) { select_valid_[slot][i]=true; selects_[slot][i]->publish_state(CHOICES[i].labels[j]); break; }
@@ -91,6 +108,7 @@ uint8_t AnenjiManager::bind_(const std::string &serial) {
 }
 void AnenjiManager::invalidate_(uint8_t slot, uint8_t block) {
   if (slot >= 6) return;
+  for(size_t i=0;i<8;i++) if(SCHEDULE_REGS[i]>=BLOCKS[block].reg && SCHEDULE_REGS[i]<BLOCKS[block].reg+BLOCKS[block].count) schedule_valid_[slot][i]=false;
   for(size_t i=0;i<sizeof(WRITABLE)/sizeof(WRITABLE[0]);i++) if(WRITABLE[i].reg>=BLOCKS[block].reg && WRITABLE[i].reg<BLOCKS[block].reg+BLOCKS[block].count && numbers_[slot][i]) numbers_[slot][i]->publish_state(NAN);
   for(size_t i=0;i<sizeof(CHOICES)/sizeof(CHOICES[0]);i++) if(CHOICES[i].reg>=BLOCKS[block].reg && CHOICES[i].reg<BLOCKS[block].reg+BLOCKS[block].count) select_valid_[slot][i]=false;
   for(size_t i=0;i<sizeof(SWITCH_REGS)/sizeof(SWITCH_REGS[0]);i++) if(SWITCH_REGS[i]>=BLOCKS[block].reg && SWITCH_REGS[i]<BLOCKS[block].reg+BLOCKS[block].count) switch_valid_[slot][i]=false;
@@ -130,7 +148,7 @@ void AnenjiManager::setup() {
 }
 
 void AnenjiManager::dump_config() {
-  ESP_LOGCONFIG(TAG, "ANENJI RS485 manager (verified Eco control)");
+  ESP_LOGCONFIG(TAG, "ANENJI RS485 manager (serial-verified configuration writes)");
   ESP_LOGCONFIG(TAG, "  Discovery: %u-%u, maximum %u", scan_start_, scan_end_, max_inverters_);
   ESP_LOGCONFIG(TAG, "  Poll interval: %u ms", poll_ms_);
   LOG_UPDATE_INTERVAL(this);
