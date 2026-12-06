@@ -1,10 +1,10 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.components import uart, output, sensor, text_sensor, switch, number
+from esphome.components import uart, output, sensor, text_sensor, switch, number, select
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ["uart"]
-AUTO_LOAD = ["sensor", "text_sensor", "switch", "number"]
+AUTO_LOAD = ["sensor", "text_sensor", "switch", "number", "select"]
 CONF_DIRECTION_OUTPUT = "direction_output"
 CONF_SCAN_START = "scan_start"
 CONF_SCAN_END = "scan_end"
@@ -17,6 +17,9 @@ AnenjiManager = anenji_ns.class_("AnenjiManager", cg.PollingComponent, uart.UART
 EcoSwitch = anenji_ns.class_("EcoSwitch", switch.Switch)
 
 SettingNumber = anenji_ns.class_("SettingNumber", number.Number)
+
+SettingSelect = anenji_ns.class_("SettingSelect", select.Select)
+SettingSwitch = anenji_ns.class_("SettingSwitch", switch.Switch)
 
 CONFIG_SCHEMA = cv.Schema({
     cv.GenerateID(): cv.declare_id(AnenjiManager),
@@ -51,10 +54,18 @@ async def to_code(config):
         eco = await switch.new_switch(switch.switch_schema(EcoSwitch)({"name": f"{prefix} Eco Mode", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_eco"}))
         cg.add(eco.configure(var, slot))
         cg.add(var.set_eco(slot, eco))
-        for index, (reg, name, minimum, maximum, scale, unit) in enumerate([[41007,"Maximum Charging Current",0,80,10,"A"],[41008,"Solar Charging Current",0,80,10,"A"],[41009,"Grid Charging Current",0,60,10,"A"],[41013,"Charge Full Current",2,15,10,"A"],[41115,"SOC Alarm",0,100,1,"%"],[41116,"SOC Discharge Stop",0,100,1,"%"],[41117,"SOC Full",0,100,1,"%"],[41118,"Inverter to Grid SOC",0,100,1,"%"],[41119,"Grid to Inverter SOC",10,100,1,"%"]]):
-            n = await number.new_number(number.number_schema(SettingNumber, unit_of_measurement=unit)({"mode": "BOX", "name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_number_{reg}"}), min_value=minimum, max_value=maximum, step=1)
+        for index, (reg, name, minimum, maximum, scale, unit) in enumerate([[41007,"Maximum Charging Current",0,80,10,"A"],[41008,"Solar Charging Current",0,80,10,"A"],[41009,"Grid Charging Current",0,60,10,"A"],[41013,"Charge Full Current",2,15,10,"A"],[41115,"SOC Alarm",0,100,1,"%"],[41116,"SOC Discharge Stop",0,100,1,"%"],[41117,"SOC Full",0,100,1,"%"],[41118,"Inverter to Grid SOC",0,100,1,"%"],[41119,"Grid to Inverter SOC",10,100,1,"%"],[41101,"CV Charging Voltage",18,60,10,"V"],[41102,"Float Voltage",18,60,10,"V"],[41103,"Battery Overvoltage Alarm",18,70,10,"V"],[41104,"CV Charging Time",5,900,1,"min"],[41105,"CV Recharge Voltage",18,60,10,"V"],[41106,"Inverter to Grid Voltage",18,60,10,"V"],[41107,"Grid to Inverter Voltage",18,60,10,"V"],[41108,"Battery Low Voltage Alarm",18,60,10,"V"],[41109,"Battery Delayed Shutdown Voltage",18,60,10,"V"],[41110,"Battery End of Discharge Voltage",18,60,10,"V"],[41111,"Battery Shutdown Delay",0,120,1,"s"],[41112,"Battery EOD Recovery Voltage",0,60,10,"V"],[41079,"Secondary Output Time",0,1000,1,"min"],[41080,"Secondary Output Off Voltage",18,60,10,"V"],[41081,"Secondary Output Off SOC",0,100,1,"%"]]):
+            n = await number.new_number(number.number_schema(SettingNumber, unit_of_measurement=unit)({"mode": "BOX", "name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_number_{reg}"}), min_value=minimum, max_value=maximum, step=0.1 if unit == "V" else 1)
             cg.add(n.configure(var, slot, index))
             cg.add(var.set_setting_number(slot, index, n))
+        for index, (reg, name, options, values) in enumerate([[41000,"Output Priority",["PV","Grid","Battery","Hybrid"],[0,1,2,3]],[41006,"Charging Priority",["Solar priority","Grid priority","Solar and grid","Solar only"],[0,1,2,3]],[41003,"Line Range",["UPS","APL","Generator"],[0,1,2]],[41001,"Output Voltage",["100 V","105 V","110 V","120 V"],[1000,1050,1100,1200]],[41002,"Output Frequency",["50 Hz","60 Hz"],[5000,6000]],[41113,"BMS Function",["Disabled","RS485","CAN"],[0,1,2]]]):
+            entity = await select.new_select(select.select_schema(SettingSelect)({"name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_select_{reg}"}), options=options)
+            cg.add(entity.configure(var, slot, index))
+            cg.add(var.set_setting_select(slot, index, entity))
+        for index, (reg, name) in enumerate([[41011,"Mute"],[41120,"Scheduled Grid Charging"],[41127,"Scheduled Battery Discharge"]]):
+            entity = await switch.new_switch(switch.switch_schema(SettingSwitch)({"name": f"{prefix} {name}", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_switch_{reg}"}))
+            cg.add(entity.configure(var, slot, index))
+            cg.add(var.set_setting_switch(slot, index, entity))
         for index, reg in enumerate([40000, 40001, 41000, 41001, 41002, 41003, 41004, 41005, 41006, 41007, 41008, 41009, 41011, 41012, 41013, 41014, 41018, 41022, 41023, 41025, 41027, 41031, 41032, 41065, 41078, 41079, 41080, 41081, 41091, 41100, 41101, 41102, 41104, 41105, 41106, 41107, 41108, 41109, 41112, 41113, 41114, 41115, 41116, 41117, 41118, 41119, 41120, 41121, 41122, 41123, 41124, 41127, 41128, 41129, 41130, 41131, 41135, 41138, 41103, 41110, 41111]):
             unit = "V" if reg in [41001,41080,41101,41102,41103,41105,41106,41107,41108,41109,41110,41112] else "A" if reg in [41007,41008,41009,41013,41138] else "Hz" if reg == 41002 else None
             options = {"accuracy_decimals": 2 if reg == 41002 else 1 if unit else 0}
