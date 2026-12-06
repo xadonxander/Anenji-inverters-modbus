@@ -3053,7 +3053,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41114
@@ -3083,11 +3083,11 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
       - type: conditional
         conditions:
           - condition: state
@@ -3169,7 +3169,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41114
@@ -3199,11 +3199,11 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
       - type: conditional
         conditions:
           - condition: state
@@ -3285,7 +3285,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41114
@@ -3315,11 +3315,11 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
       - type: conditional
         conditions:
           - condition: state
@@ -3401,7 +3401,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41114
@@ -3431,11 +3431,11 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
       - type: conditional
         conditions:
           - condition: state
@@ -3517,7 +3517,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41114
@@ -3547,11 +3547,11 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
       - type: conditional
         conditions:
           - condition: state
@@ -3633,7 +3633,7 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41109
               name: "Battery Delay Off Voltage (v) (41109)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41112
-              name: "Battery End Of Discharge Volts (V) (41112)"
+              name: "Battery EOD Recovery Voltage (V) (41112)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41113
               name: "BMS-Setup (41113)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41114
@@ -3663,8 +3663,8 @@ views:
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41138
               name: "Battery hybrid current (A) (SmartValue Default tab, 8/9) (41138)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41103
-              name: "600 (41103)"
+              name: "Battery Overvoltage Alarm (V) (41103)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41110
-              name: "448 (41110)"
+              name: "Battery End of Discharge Voltage (V) (41110)"
             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41111
-              name: "30 (41111)"
+              name: "Battery Delayed Shutdown Time (s) (41111)"
