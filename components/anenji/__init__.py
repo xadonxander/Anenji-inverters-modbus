@@ -1,10 +1,10 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
-from esphome.components import uart, output, sensor, text_sensor, switch, number, select, datetime
+from esphome.components import uart, output, sensor, text_sensor, switch, number, select, datetime, button
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ["uart"]
-AUTO_LOAD = ["sensor", "text_sensor", "switch", "number", "select", "datetime"]
+AUTO_LOAD = ["sensor", "text_sensor", "switch", "number", "select", "datetime", "button"]
 CONF_DIRECTION_OUTPUT = "direction_output"
 CONF_SCAN_START = "scan_start"
 CONF_SCAN_END = "scan_end"
@@ -14,6 +14,7 @@ CONF_POLL_INTERVAL = "poll_interval"
 anenji_ns = cg.esphome_ns.namespace("anenji")
 AnenjiManager = anenji_ns.class_("AnenjiManager", cg.PollingComponent, uart.UARTDevice)
 
+InverterRestart = anenji_ns.class_("InverterRestart", button.Button)
 EcoSwitch = anenji_ns.class_("EcoSwitch", switch.Switch)
 
 SettingNumber = anenji_ns.class_("SettingNumber", number.Number)
@@ -44,6 +45,8 @@ async def to_code(config):
 
     for slot in range(config[CONF_MAX_INVERTERS]):
         prefix = f"Inverter {slot + 1}"
+        restart = await button.new_button(button.button_schema(InverterRestart)({"name": f"{prefix} Restart", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_restart"}))
+        cg.add(restart.configure(var, slot))
         serial = await text_sensor.new_text_sensor(text_sensor.text_sensor_schema()({"name": f"{prefix} Serial", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_serial"}))
         cg.add(var.set_serial_sensor(slot, serial))
         addr = await sensor.new_sensor(sensor.sensor_schema(accuracy_decimals=0)({"name": f"{prefix} Modbus Address", CONF_ID: f"{config[CONF_ID]}_slot_{slot}_address"}))
