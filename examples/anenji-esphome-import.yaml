@@ -1,4 +1,5 @@
-# ANENJI RS485 component preview
+# ANENJI RS485 component — tested with ANJ-3600W-LVP-WIFI only
+# Other models may work but are untested. See the root README.
 # Merge the following blocks into the existing working YAML.
 # Keep your device name, Wi-Fi, API and OTA settings unchanged.
 #
@@ -37,5 +38,6 @@ anenji:
   max_inverters: 6
   poll_interval: 5s
 
-# Current version: log-only discovery and voltage polling.
-# No per-inverter HA sensors, config writes or offline history yet.
+# Supports serial-based discovery, per-inverter sensors and settings controls.
+# Adjust GPIOs for your board; keep max_inverters: 6 for the supplied dashboard.
+# Verify readings before changing settings. Do not write on untested models.
