@@ -18,6 +18,14 @@ constexpr uint16_t SWITCH_REGS[]={41011,41120,41127,41014,41022,41025,41031,4109
 }
 void SettingNumber::control(float value) { if (manager_) manager_->request_number(slot_,index_,value); }
 void SettingSelect::control(const std::string &v) { if(manager_) manager_->request_select(slot_,index_,v); }
+void SettingTime::control(const datetime::TimeCall &call) {
+  if (!manager_ || !has_state() || call.get_second().value_or(0)!=0) return;
+  manager_->request_time(slot_,index_,call.get_hour().value_or(hour),call.get_minute().value_or(minute));
+}
+void AnenjiManager::request_time(uint8_t s,uint8_t i,uint8_t h,uint8_t m) {
+  if(s<6 && i<8 && schedule_valid_[s][i] && h<24 && m<60)
+    queue_setting_(s,SCHEDULE_REGS[i],(uint16_t(h)<<8)|m);
+}
 void SettingSwitch::write_state(bool v) { if(manager_) manager_->request_switch(slot_,index_,v); }
 void AnenjiManager::queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
   if(slot>=max_inverters_ || discovering_ || eco_slot_!=255 || std::none_of(devices_.begin(),devices_.end(),[slot](const Inverter &d){return d.slot==slot;})) { ESP_LOGW(TAG,"Setting write rejected: busy or unavailable"); return; }
@@ -26,13 +34,6 @@ void AnenjiManager::queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
 }
 void AnenjiManager::request_select(uint8_t s,uint8_t i,const std::string &v) {
   if(s>=6) return;
-  if(i>=11 && i<19) {
-    if(!schedule_valid_[s][i-11] || v.size()!=5 || v[2]!=':') return;
-    for(auto j:{0,1,3,4}) if(v[j]<'0'||v[j]>'9') return;
-    unsigned hour=(v[0]-'0')*10+v[1]-'0', minute=(v[3]-'0')*10+v[4]-'0';
-    if(hour<24 && minute<60) queue_setting_(s,SCHEDULE_REGS[i-11],(hour<<8)|minute);
-    return;
-  }
   if(s>=6 || i>=sizeof(CHOICES)/sizeof(CHOICES[0]) || !select_valid_[s][i]) return;
   const auto &d=CHOICES[i];
   for(uint8_t j=0;j<d.count;j++) if(v==d.labels[j]) { queue_setting_(s,d.reg,d.values[j]); return; }
@@ -47,8 +48,7 @@ void AnenjiManager::publish_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
     unsigned hour=raw>>8, minute=raw&255;
     schedule_valid_[slot][i]=hour<24 && minute<60;
     if(schedule_valid_[slot][i]) {
-      char time[6]; snprintf(time,sizeof(time),"%02u:%02u",hour,minute);
-      schedules_[slot][i]->publish_state(time);
+      schedules_[slot][i]->publish_time(hour,minute);
     }
   }
   for(size_t i=0;i<sizeof(CHOICES)/sizeof(CHOICES[0]);i++) if(CHOICES[i].reg==reg && selects_[slot][i]) {
