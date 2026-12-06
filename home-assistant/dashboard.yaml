@@ -1195,30 +1195,6 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -1306,14 +1282,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I1 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_mute
                               name: Mute
@@ -1435,6 +1403,60 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 2
                       visibility:
                         - condition: state
@@ -1619,30 +1641,6 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -1730,14 +1728,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I2 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_mute
                               name: Mute
@@ -1859,6 +1849,60 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 3
                       visibility:
                         - condition: state
@@ -2043,30 +2087,6 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -2154,14 +2174,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I3 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_mute
                               name: Mute
@@ -2283,6 +2295,60 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 4
                       visibility:
                         - condition: state
@@ -2467,30 +2533,6 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -2578,14 +2620,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I4 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_mute
                               name: Mute
@@ -2707,6 +2741,60 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 5
                       visibility:
                         - condition: state
@@ -2891,30 +2979,6 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -3002,14 +3066,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I5 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_mute
                               name: Mute
@@ -3131,6 +3187,60 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 6
                       visibility:
                         - condition: state
@@ -3315,30 +3425,6 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -3426,14 +3512,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I6 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_mute
                               name: Mute
@@ -3555,6 +3633,60 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
               - type: custom:tabdeck-card
                 event_id: anenji-compare-2
                 default_tab: Select inverter
@@ -3748,30 +3880,6 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -3859,14 +3967,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I1 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I1 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_mute
                               name: Mute
@@ -3988,6 +4088,60 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 2
                       visibility:
                         - condition: state
@@ -4172,30 +4326,6 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -4283,14 +4413,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I2 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I2 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_mute
                               name: Mute
@@ -4412,6 +4534,60 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 3
                       visibility:
                         - condition: state
@@ -4596,30 +4772,6 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -4707,14 +4859,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I3 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I3 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_mute
                               name: Mute
@@ -4836,6 +4980,60 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 4
                       visibility:
                         - condition: state
@@ -5020,30 +5218,6 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -5131,14 +5305,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I4 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I4 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_mute
                               name: Mute
@@ -5260,6 +5426,60 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 5
                       visibility:
                         - condition: state
@@ -5444,30 +5664,6 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -5555,14 +5751,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I5 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I5 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_mute
                               name: Mute
@@ -5684,6 +5872,60 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
                     - name: Inverter 6
                       visibility:
                         - condition: state
@@ -5868,30 +6110,6 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Battery EOD Recovery Voltage
                                   deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
-                              name: Secondary Output Time
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Time
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
-                              name: Secondary Output Off Voltage
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Off Voltage
-                                  deck: anenji-editors
-                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_soc
-                              name: Secondary Output Off SOC
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Secondary Output Off SOC
-                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_grid_active_power
                               name: Grid Active Power
                               type: simple-entity
@@ -5979,14 +6197,6 @@ views:
                                 action: fire-dom-event
                                 tabdeck_popup:
                                   tab: I6 Grid Standard
-                                  deck: anenji-editors
-                            - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
-                              name: Output Phase
-                              type: simple-entity
-                              tap_action:
-                                action: fire-dom-event
-                                tabdeck_popup:
-                                  tab: I6 Output Phase
                                   deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_mute
                               name: Mute
@@ -6108,6 +6318,60 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Discharge End 2
                                   deck: anenji-editors
+                            - type: section
+                              label: Default Settings
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41091
+                              name: Output Phase Enable (read only)
+                              tap_action:
+                                action: none
+                            - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
+                              name: Output Phase
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Output Phase
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41078
+                              name: Anti-backflow Compensation (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
+                              name: Secondary Output Time
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Time
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41114
+                              name: BMS Protocol Code (read only)
+                              tap_action:
+                                action: none
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
+                              name: Secondary Output Off Voltage
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Off Voltage
+                                  deck: anenji-editors
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_soc
+                              name: Secondary Output Off SOC
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Secondary Output Off SOC
+                                  deck: anenji-editors
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41138
+                              name: Battery Hybrid Current (read only)
+                              tap_action:
+                                action: none
+                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_40001
+                              name: Machine Restart Control (read only)
+                              tap_action:
+                                action: none
           - type: custom:tabdeck-card
             event_id: anenji-editors
             popup: hidden
