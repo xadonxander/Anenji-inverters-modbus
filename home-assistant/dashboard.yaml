@@ -1029,6 +1029,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_mute
                               name: Mute
                               type: simple-entity
@@ -1516,6 +1522,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_mute
                               name: Mute
                               type: simple-entity
@@ -2003,6 +2015,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_mute
                               name: Mute
                               type: simple-entity
@@ -2490,6 +2508,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_mute
                               name: Mute
                               type: simple-entity
@@ -2977,6 +3001,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_mute
                               name: Mute
                               type: simple-entity
@@ -3464,6 +3494,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_mute
                               name: Mute
                               type: simple-entity
@@ -3960,6 +3996,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_1_mute
                               name: Mute
                               type: simple-entity
@@ -4447,6 +4489,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_2_mute
                               name: Mute
                               type: simple-entity
@@ -4934,6 +4982,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_3_mute
                               name: Mute
                               type: simple-entity
@@ -5421,6 +5475,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_4_mute
                               name: Mute
                               type: simple-entity
@@ -5908,6 +5968,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_5_mute
                               name: Mute
                               type: simple-entity
@@ -6395,6 +6461,12 @@ views:
                               label: General
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_eco_mode
                               name: Eco Mode
+                              type: simple-entity
+                              tap_action:
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Eco Mode
+                                  deck: anenji-editors
                             - entity: switch.garage_anenji_inverter_manager_inverter_6_mute
                               name: Mute
                               type: simple-entity
@@ -6870,6 +6942,114 @@ views:
             styles:
               --tabdeck-popup-width: 400px
             tabs:
+              - name: I1 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_1_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
+              - name: I2 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_2_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
+              - name: I3 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_3_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
+              - name: I4 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_4_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
+              - name: I5 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_5_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
+              - name: I6 Eco Mode
+                card:
+                  type: vertical-stack
+                  cards:
+                    - type: entities
+                      show_header_toggle: false
+                      entities:
+                        - entity: switch.garage_anenji_inverter_manager_inverter_6_eco_mode
+                          name: Eco Mode
+                    - type: markdown
+                      content: |-
+                        **What this setting does**
+
+                        Reduces idle power consumption by turning off AC output after a delay when the load is below 25 W. The inverter automatically restarts when it detects a load above 50 W.
+
+                        **How to configure it:** Enable for intermittent loads where output interruptions are acceptable. Disable for continuous household power, small always-on devices or equipment that must not lose power.
+
+                        Manual [05], page 22.
               - name: I1 Anti-backflow Compensation
                 card:
                   type: vertical-stack
