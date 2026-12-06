@@ -4,6 +4,25 @@ Monitor and configure ANENJI solar hybrid inverters locally over RS485, without 
 
 **Compatibility notice:** Developed and tested with the ANENJI ANJ-3600W-LVP-WIFI (3600 W, 48 V, 120 V), OEM SPI4836M80-300P. Other ANENJI models may work, but have not been tested. Compatibility is not guaranteed. Do not write settings on an unverified model.
 
+## Requirements
+
+### Hardware
+- ANENJI ANJ-3600W-LVP-WIFI inverter (other models untested).
+- ESP32 development board with an available hardware UART and three suitable GPIOs.
+- Half-duplex RS485 transceiver with 3.3 V-compatible logic and controllable DE and /RE pins (an isolated adapter is recommended).
+- Suitable ESP32/transceiver power supply, RS485 wiring and inverter RJ45 connection.
+- USB data cable for initial flashing.
+
+### Software
+- Home Assistant for the dashboard and remote controls.
+- ESPHome Device Builder or standalone ESPHome with external component support and the datetime/time entity API.
+- ApexCharts Card and TabDeck Card installed as Home Assistant frontend resources.
+- HACS is recommended for installing custom cards where available, but manual installation is also possible.
+- Internet access during firmware compilation to retrieve the external component and dependencies.
+- Local network connectivity between ESPHome and Home Assistant.
+
+Exact minimum Home Assistant, ESPHome and custom-card versions have not been established. Use current compatible releases. No cloud account or MQTT broker is required for normal local operation.
+
 ## Features
 
 - Automatic discovery and persistent serial-based binding of up to six inverters.
