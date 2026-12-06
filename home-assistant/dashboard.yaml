@@ -8407,7 +8407,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I1 Output Voltage
                 card:
                   type: vertical-stack
@@ -8995,7 +9003,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I2 Output Voltage
                 card:
                   type: vertical-stack
@@ -9583,7 +9599,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I3 Output Voltage
                 card:
                   type: vertical-stack
@@ -10171,7 +10195,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I4 Output Voltage
                 card:
                   type: vertical-stack
@@ -10759,7 +10791,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I5 Output Voltage
                 card:
                   type: vertical-stack
@@ -11347,7 +11387,15 @@ views:
                       content: |-
                         **What this setting does**
 
-                        Controls accepted AC input quality. UPS accepts 90–140 V and 57–65 Hz for 60 Hz operation; Generator allows 40–70 Hz. APL behavior is not specified in this manual. Manual [04], p.22.
+                        Controls the acceptable incoming AC power range before the inverter rejects the source.
+                        
+                        **UPS — Uninterruptible Power Supply:** Strict input acceptance for stable utility power and sensitive electronics. The manual specifies 90–140 V and 57–65 Hz for 60 Hz operation.
+                        
+                        **APL — Appliance Mode:** Generally allows a wider voltage range to reduce unnecessary battery transfers during brownouts. Exact APL limits are not specified in this manual.
+                        
+                        **GEN — Generator Mode:** Intended for generators with fluctuating output. The manual specifies a wider frequency range of 40–70 Hz, helping tolerate engine speed changes under load.
+                        
+                        For parallel or split-phase operation, use matching settings on all inverters. Manual [04], p.22.
               - name: I6 Output Voltage
                 card:
                   type: vertical-stack
