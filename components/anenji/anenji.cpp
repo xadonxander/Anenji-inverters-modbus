@@ -10,11 +10,38 @@ namespace anenji {
 static const char *const TAG = "anenji";
 namespace {
 struct Writable { uint16_t reg, min, max, scale; };
-constexpr Writable WRITABLE[] = {{41007,0,80,10},{41008,0,80,10},{41009,0,60,10},{41013,2,15,10},{41115,0,100,1},{41116,0,100,1},{41117,0,100,1},{41118,0,100,1},{41119,10,100,1}};
+constexpr Writable WRITABLE[] = {{41007,0,80,10},{41008,0,80,10},{41009,0,60,10},{41013,2,15,10},{41115,0,100,1},{41116,0,100,1},{41117,0,100,1},{41118,0,100,1},{41119,10,100,1},{41101,18,60,10},{41102,18,60,10},{41103,18,70,10},{41104,5,900,1},{41105,18,60,10},{41106,18,60,10},{41107,18,60,10},{41108,18,60,10},{41109,18,60,10},{41110,18,60,10},{41111,0,120,1},{41112,0,60,10},{41079,0,1000,1},{41080,18,60,10},{41081,0,100,1}};
+struct Choice { uint16_t reg; uint8_t count; const char *labels[4]; uint16_t values[4]; };
+constexpr Choice CHOICES[] = {{41000,4,{"PV","Grid","Battery","Hybrid"},{0,1,2,3}},{41006,4,{"Solar priority","Grid priority","Solar and grid","Solar only"},{0,1,2,3}},{41003,3,{"UPS","APL","Generator"},{0,1,2}},{41001,4,{"100 V","105 V","110 V","120 V"},{1000,1050,1100,1200}},{41002,2,{"50 Hz","60 Hz"},{5000,6000}},{41113,3,{"Disabled","RS485","CAN"},{0,1,2}}};
+constexpr uint16_t SWITCH_REGS[]={41011,41120,41127};
 }
 void SettingNumber::control(float value) { if (manager_) manager_->request_number(slot_,index_,value); }
+void SettingSelect::control(const std::string &v) { if(manager_) manager_->request_select(slot_,index_,v); }
+void SettingSwitch::write_state(bool v) { if(manager_) manager_->request_switch(slot_,index_,v); }
+void AnenjiManager::queue_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
+  if(slot>=max_inverters_ || discovering_ || eco_slot_!=255 || std::none_of(devices_.begin(),devices_.end(),[slot](const Inverter &d){return d.slot==slot;})) { ESP_LOGW(TAG,"Setting write rejected: busy or unavailable"); return; }
+  write_reg_=reg; write_value_=raw; eco_slot_=slot; eco_stage_=0;
+  ESP_LOGI(TAG,"Queued setting slot=%u reg=%u raw=%u",slot,reg,raw);
+}
+void AnenjiManager::request_select(uint8_t s,uint8_t i,const std::string &v) {
+  if(s>=6 || i>=sizeof(CHOICES)/sizeof(CHOICES[0]) || !select_valid_[s][i]) return;
+  const auto &d=CHOICES[i];
+  for(uint8_t j=0;j<d.count;j++) if(v==d.labels[j]) { queue_setting_(s,d.reg,d.values[j]); return; }
+}
+void AnenjiManager::request_switch(uint8_t s,uint8_t i,bool v) {
+  if(s>=6 || i>=sizeof(SWITCH_REGS)/sizeof(SWITCH_REGS[0]) || !switch_valid_[s][i]) return;
+  queue_setting_(s,SWITCH_REGS[i],v);
+}
 void AnenjiManager::publish_setting_(uint8_t slot,uint16_t reg,uint16_t raw) {
   if (slot>=6) return;
+  for(size_t i=0;i<sizeof(CHOICES)/sizeof(CHOICES[0]);i++) if(CHOICES[i].reg==reg && selects_[slot][i]) {
+    select_valid_[slot][i]=false;
+    for(uint8_t j=0;j<CHOICES[i].count;j++) if(raw==CHOICES[i].values[j]) { select_valid_[slot][i]=true; selects_[slot][i]->publish_state(CHOICES[i].labels[j]); break; }
+  }
+  for(size_t i=0;i<sizeof(SWITCH_REGS)/sizeof(SWITCH_REGS[0]);i++) if(SWITCH_REGS[i]==reg && switches_[slot][i]) {
+    switch_valid_[slot][i]=raw<=1;
+    if(raw<=1) switches_[slot][i]->publish_state(raw==1);
+  }
   if (reg==41005 && raw<=1 && eco_[slot]) eco_[slot]->publish_state(raw==1);
   for (size_t i=0;i<sizeof(WRITABLE)/sizeof(WRITABLE[0]);i++)
     if (WRITABLE[i].reg==reg && numbers_[slot][i]) numbers_[slot][i]->publish_state(float(raw)/WRITABLE[i].scale);
@@ -23,10 +50,10 @@ void AnenjiManager::request_number(uint8_t slot,uint8_t index,float value) {
   if (index>=sizeof(WRITABLE)/sizeof(WRITABLE[0]) || slot>=max_inverters_ || eco_slot_!=255 ||
       std::none_of(devices_.begin(),devices_.end(),[slot](const Inverter &d){return d.slot==slot;})) { ESP_LOGW(TAG,"Number write rejected slot=%u index=%u: busy or unavailable",slot,index); return; }
   const auto &w=WRITABLE[index];
-  if (!std::isfinite(value) || value<w.min || value>w.max || std::fabs(value-std::round(value))>0.001f) { ESP_LOGW(TAG,"Invalid setting %u value %.2f",w.reg,value); return; }
+  if (!std::isfinite(value) || value<w.min || value>w.max || std::fabs(value*w.scale-std::round(value*w.scale))>0.01f) { ESP_LOGW(TAG,"Invalid setting %u value %.2f",w.reg,value); return; }
   if (!numbers_[slot][index] || !std::isfinite(numbers_[slot][index]->state)) { ESP_LOGW(TAG,"Setting %u has no valid readback",w.reg); return; }
-  write_reg_=w.reg; write_value_=uint16_t(std::lround(value*w.scale)); eco_slot_=slot; eco_stage_=0;
-  ESP_LOGI(TAG,"Queued setting slot=%u reg=%u raw=%u",slot,write_reg_,write_value_);
+  queue_setting_(slot,w.reg,uint16_t(std::lround(value*w.scale)));
+
 }
 
 
@@ -64,6 +91,9 @@ uint8_t AnenjiManager::bind_(const std::string &serial) {
 }
 void AnenjiManager::invalidate_(uint8_t slot, uint8_t block) {
   if (slot >= 6) return;
+  for(size_t i=0;i<sizeof(WRITABLE)/sizeof(WRITABLE[0]);i++) if(WRITABLE[i].reg>=BLOCKS[block].reg && WRITABLE[i].reg<BLOCKS[block].reg+BLOCKS[block].count && numbers_[slot][i]) numbers_[slot][i]->publish_state(NAN);
+  for(size_t i=0;i<sizeof(CHOICES)/sizeof(CHOICES[0]);i++) if(CHOICES[i].reg>=BLOCKS[block].reg && CHOICES[i].reg<BLOCKS[block].reg+BLOCKS[block].count) select_valid_[slot][i]=false;
+  for(size_t i=0;i<sizeof(SWITCH_REGS)/sizeof(SWITCH_REGS[0]);i++) if(SWITCH_REGS[i]>=BLOCKS[block].reg && SWITCH_REGS[i]<BLOCKS[block].reg+BLOCKS[block].count) switch_valid_[slot][i]=false;
   for (size_t i=0;i<sizeof(METRICS)/sizeof(METRICS[0]);i++)
     if (METRICS[i].block == block && metrics_[slot][i] && !std::isnan(metrics_[slot][i]->state)) metrics_[slot][i]->publish_state(NAN);
 }
