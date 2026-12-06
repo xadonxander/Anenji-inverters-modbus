@@ -1405,10 +1405,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_1_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -1417,10 +1421,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -1429,10 +1437,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -1449,10 +1461,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -1851,10 +1867,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_2_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -1863,10 +1883,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -1875,10 +1899,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -1895,10 +1923,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -2297,10 +2329,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_3_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -2309,10 +2345,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -2321,10 +2361,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -2341,10 +2385,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -2743,10 +2791,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_4_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -2755,10 +2807,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -2767,10 +2823,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -2787,10 +2847,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -3189,10 +3253,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_5_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -3201,10 +3269,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -3213,10 +3285,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -3233,10 +3309,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -3635,10 +3715,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_6_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -3647,10 +3731,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -3659,10 +3747,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -3679,10 +3771,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -4090,10 +4186,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_1_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_1_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -4102,10 +4202,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -4114,10 +4218,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_1_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -4134,10 +4242,14 @@ views:
                                 tabdeck_popup:
                                   tab: I1 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_1_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I1 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_1_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -4536,10 +4648,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_2_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_2_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -4548,10 +4664,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -4560,10 +4680,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_2_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -4580,10 +4704,14 @@ views:
                                 tabdeck_popup:
                                   tab: I2 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_2_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I2 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_2_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -4982,10 +5110,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_3_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_3_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -4994,10 +5126,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -5006,10 +5142,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_3_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -5026,10 +5166,14 @@ views:
                                 tabdeck_popup:
                                   tab: I3 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_3_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I3 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_3_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -5428,10 +5572,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_4_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_4_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -5440,10 +5588,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -5452,10 +5604,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_4_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -5472,10 +5628,14 @@ views:
                                 tabdeck_popup:
                                   tab: I4 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_4_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I4 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_4_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -5874,10 +6034,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_5_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_5_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -5886,10 +6050,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -5898,10 +6066,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_5_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -5918,10 +6090,14 @@ views:
                                 tabdeck_popup:
                                   tab: I5 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_5_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I5 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_5_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -6320,10 +6496,14 @@ views:
                                   deck: anenji-editors
                             - type: section
                               label: Default Settings
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41091
-                              name: Output Phase Enable (read only)
+                            - entity: switch.garage_anenji_inverter_manager_inverter_6_output_phase_enable
+                              name: Output Phase Enable
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Output Phase Enable
+                                  deck: anenji-editors
                             - entity: select.garage_anenji_inverter_manager_inverter_6_output_phase
                               name: Output Phase
                               type: simple-entity
@@ -6332,10 +6512,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Output Phase
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41078
-                              name: Anti-backflow Compensation (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_anti_backflow_compensation
+                              name: Anti-backflow Compensation
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Anti-backflow Compensation
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_time
                               name: Secondary Output Time
                               type: simple-entity
@@ -6344,10 +6528,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Secondary Output Time
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41114
-                              name: BMS Protocol Code (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_bms_protocol_code
+                              name: BMS Protocol Code
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 BMS Protocol Code
+                                  deck: anenji-editors
                             - entity: number.garage_anenji_inverter_manager_inverter_6_secondary_output_off_voltage
                               name: Secondary Output Off Voltage
                               type: simple-entity
@@ -6364,10 +6552,14 @@ views:
                                 tabdeck_popup:
                                   tab: I6 Secondary Output Off SOC
                                   deck: anenji-editors
-                            - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_41138
-                              name: Battery Hybrid Current (read only)
+                            - entity: number.garage_anenji_inverter_manager_inverter_6_battery_hybrid_current
+                              name: Battery Hybrid Current
+                              type: simple-entity
                               tap_action:
-                                action: none
+                                action: fire-dom-event
+                                tabdeck_popup:
+                                  tab: I6 Battery Hybrid Current
+                                  deck: anenji-editors
                             - entity: sensor.garage_anenji_inverter_manager_inverter_6_setting_40001
                               name: Machine Restart Control (read only)
                               tap_action:
@@ -6378,6 +6570,174 @@ views:
             styles:
               --tabdeck-popup-width: 400px
             tabs:
+              - name: I1 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_1_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I1 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_1_output_phase_enable
+                      name: Output Phase Enable
+              - name: I1 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_1_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I1 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_1_battery_hybrid_current
+                      name: Battery Hybrid Current
+              - name: I2 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_2_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I2 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_2_output_phase_enable
+                      name: Output Phase Enable
+              - name: I2 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_2_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I2 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_2_battery_hybrid_current
+                      name: Battery Hybrid Current
+              - name: I3 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_3_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I3 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_3_output_phase_enable
+                      name: Output Phase Enable
+              - name: I3 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_3_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I3 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_3_battery_hybrid_current
+                      name: Battery Hybrid Current
+              - name: I4 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_4_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I4 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_4_output_phase_enable
+                      name: Output Phase Enable
+              - name: I4 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_4_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I4 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_4_battery_hybrid_current
+                      name: Battery Hybrid Current
+              - name: I5 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_5_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I5 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_5_output_phase_enable
+                      name: Output Phase Enable
+              - name: I5 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_5_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I5 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_5_battery_hybrid_current
+                      name: Battery Hybrid Current
+              - name: I6 Anti-backflow Compensation
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_6_anti_backflow_compensation
+                      name: Anti-backflow Compensation
+              - name: I6 Output Phase Enable
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: switch.garage_anenji_inverter_manager_inverter_6_output_phase_enable
+                      name: Output Phase Enable
+              - name: I6 BMS Protocol Code
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_6_bms_protocol_code
+                      name: BMS Protocol Code
+              - name: I6 Battery Hybrid Current
+                card:
+                  type: entities
+                  show_header_toggle: false
+                  entities:
+                    - entity: number.garage_anenji_inverter_manager_inverter_6_battery_hybrid_current
+                      name: Battery Hybrid Current
               - name: I1 Maximum Charging Current
                 card:
                   type: entities
